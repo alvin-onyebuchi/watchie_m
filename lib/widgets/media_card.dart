@@ -3,7 +3,7 @@ import 'package:watchie/const.dart';
 import 'package:watchie/pages/details.dart';
 
 class MediaCard extends StatelessWidget {
-  final Movie media;
+  final Media media;
   const MediaCard({super.key, required this.media});
 
   @override
@@ -14,7 +14,7 @@ class MediaCard extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) {
-              return Details(movie: media);
+              return Details(media: media);
             },
           ),
         );

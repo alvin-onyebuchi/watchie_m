@@ -22,7 +22,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
             context,
             MaterialPageRoute(
               builder: (context) {
-                return Details(movie: trendingMovie[index]);
+                return Details(media: trendingMovie[index]);
               },
             ),
           );

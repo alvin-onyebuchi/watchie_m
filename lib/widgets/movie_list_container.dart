@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:watchie/const.dart';
 
 class MovieListContainer extends StatefulWidget {
-  final Movie movie;
+  final Media movie;
 
   const MovieListContainer({super.key, required this.movie});
 

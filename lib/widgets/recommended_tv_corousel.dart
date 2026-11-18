@@ -23,7 +23,7 @@ class _RecommendedTvCorouselState extends State<RecommendedTvCorousel> {
             context,
             MaterialPageRoute(
               builder: (context) {
-                return Details(movie: recommendedTv[index]);
+                return Details(media: recommendedTv[index]);
               },
             ),
           );

@@ -22,7 +22,7 @@ class _MyAppState extends State<MyApp> {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color.fromARGB(255, 255, 0, 0),
+            seedColor: Colors.white,
             brightness: darkMode ? Brightness.dark : Brightness.light,
           ),
         ),

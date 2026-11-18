@@ -24,7 +24,7 @@ class _RecommendedMovieCaroueslState extends State<RecommendedMovieCarouesl> {
             context,
             MaterialPageRoute(
               builder: (context) {
-                return Details(movie: recommendedMovie[index]);
+                return Details(media: recommendedMovie[index]);
               },
             ),
           );

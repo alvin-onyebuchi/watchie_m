@@ -22,7 +22,7 @@ class _TvCarouselState extends State<TvCarousel> {
             context,
             MaterialPageRoute(
               builder: (context) {
-                return Details(movie: trendingTv[index]);
+                return Details(media: trendingTv[index]);
               },
             ),
           );
