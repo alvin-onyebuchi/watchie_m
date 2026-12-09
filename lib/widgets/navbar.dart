@@ -15,9 +15,10 @@ class _NavbarState extends State<Navbar> {
       valueListenable: navigationNotifier,
       builder: (context, navigator, child) {
         return NavigationBar(
-          indicatorColor: const Color.fromARGB(85, 244, 67, 54),
           maintainBottomViewPadding: false,
+          indicatorColor: Color.fromARGB(68, 255, 2, 2),
           labelPadding: EdgeInsets.all(10),
+          height: 80,
           backgroundColor: Colors.black,
           onDestinationSelected: (value) {
             navigationNotifier.value = value;
@@ -29,8 +30,12 @@ class _NavbarState extends State<Navbar> {
               label: 'Home',
             ),
             NavigationDestination(
+              icon: Icon(Icons.search_rounded),
+              label: 'Search',
+            ),
+            NavigationDestination(
               icon: Icon(Icons.list_rounded),
-              label: 'Watchlist',
+              label: 'List',
             ),
           ],
         );

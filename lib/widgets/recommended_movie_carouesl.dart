@@ -16,7 +16,9 @@ class _RecommendedMovieCaroueslState extends State<RecommendedMovieCarouesl> {
     return SizedBox(
       height: 170,
       child: CarouselView(
-        infinite: true,
+        shape: ContinuousRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(20),
+        ),
         itemExtent: 120,
         itemSnapping: true,
         onTap: (index) {

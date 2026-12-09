@@ -15,6 +15,9 @@ class _RecommendedTvCorouselState extends State<RecommendedTvCorousel> {
     return SizedBox(
       height: 170,
       child: CarouselView(
+        shape: ContinuousRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(20),
+        ),
         infinite: true,
         itemExtent: 120,
         itemSnapping: true,

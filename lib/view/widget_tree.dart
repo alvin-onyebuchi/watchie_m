@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:watchie/data/notifiers.dart';
 import 'package:watchie/pages/home_page.dart';
+import 'package:watchie/pages/search_page.dart';
 import 'package:watchie/pages/watchlist.dart';
 import 'package:watchie/widgets/navbar.dart';
 
-List<Widget> pages = [HomePage(), Watchlist()];
+List<Widget> pages = [HomePage(), SearchPage(), Watchlist()];
 
 class WidgetTree extends StatefulWidget {
   const WidgetTree({super.key});

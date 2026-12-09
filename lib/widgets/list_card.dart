@@ -66,20 +66,21 @@ class ListCard extends StatelessWidget {
                   children: [
                     Wrap(children: [Text(media.title)]),
 
-                    Text(media.year.toString()),
+                    Row(
+                      children: [
+                        Text(media.year.toString()),
+                        SizedBox(width: 2),
+                        Text(" . "),
+                        Icon(Icons.star_rounded, color: Colors.amber, size: 20),
+
+                        Text(media.rating.toStringAsFixed(1)),
+                      ],
+                    ),
                   ],
                 ),
               ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.star_rounded, color: Colors.amber, size: 20),
-                      SizedBox(width: 2),
-                      Text(media.rating.toStringAsFixed(1)),
-                    ],
-                  ),
+              Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+                 
                 ],
               ),
             ],

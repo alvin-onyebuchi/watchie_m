@@ -15,17 +15,22 @@ class _TvCarouselState extends State<TvCarousel> {
     return SizedBox(
       height: 170,
       child: CarouselView(
+        shape: ContinuousRectangleBorder(
+          borderRadius: BorderRadiusGeometry.circular(20),
+        ),
         itemExtent: 120,
         itemSnapping: true,
         onTap: (index) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) {
-                return Details(media: trendingTv[index]);
-              },
-            ),
-          );
+          setState(() {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) {
+                  return Details(media: trendingTv[index]);
+                },
+              ),
+            );
+          });
         },
 
         children: List.generate(trendingTv.length, (index) {
