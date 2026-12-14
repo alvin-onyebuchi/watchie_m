@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:watchie/const.dart';
 import 'package:watchie/data/search_engine.dart';
 import 'package:watchie/widgets/media_card.dart';
+import 'package:watchie/widgets/pixels/Pixel_circular_progress_indicator.dart';
+import 'package:watchie/widgets/pixels/pixel_botton.dart';
+import 'package:watchie/widgets/pixels/pixel_searchbar.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -59,7 +62,7 @@ class _SearchPageState extends State<SearchPage> {
       if (!mounted || requestId != searchRequedtId) return;
 
       setState(() {
-        searchError = 'Could not load search result';
+        searchError = 'no search result';
         isSearching = false;
       });
     }
@@ -79,12 +82,8 @@ class _SearchPageState extends State<SearchPage> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Search"),
-            SearchBar(
-              hintText: 'Search...',
-              leading: Icon(Icons.search_rounded),
-              onChanged: onSearchChanged,
-            ),
+            Text("SEARCH", style: TextStyle(fontWeight: FontWeight(1000))),
+            PixelSearchBar(onChanged: onSearchChanged),
           ],
         ),
       ),
@@ -101,72 +100,95 @@ class _SearchPageState extends State<SearchPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             SizedBox(height: 20),
-                            const Center(child: CircularProgressIndicator()),
+                            const Center(
+                              child: PixelCircularProgressIndicator(
+                                color: Color.fromARGB(255, 245, 24, 24),
+                              ),
+                            ),
                           ],
                         )
                       : searchError != null
                       ? Center(child: Text(searchError!))
                       : movieSearchResults.isEmpty && tvSearchResults.isEmpty
                       ? Center(child: Text('Search for movies'))
-                      : SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  children: [
-                                    TextButton(
-                                      onPressed: () {
-                                        setState(() {
-                                          isSearchMovie = true;
-                                        });
-                                      },
-                                      style: TextButton.styleFrom(
-                                        foregroundColor: isSearchMovie == true
-                                            ? Colors.white
-                                            : Color.fromARGB(68, 255, 254, 254),
-                                      ),
-                                      child: Text(
-                                        "Movie",
-                                        style: TextStyle(fontSize: 10),
-                                      ),
-                                    ),
-                                    SizedBox(width: 10),
-                                    TextButton(
-                                      onPressed: () {
-                                        setState(() {
-                                          isSearchMovie = false;
-                                        });
-                                      },
-                                      style: TextButton.styleFrom(
-                                        foregroundColor: isSearchMovie == false
-                                            ? Colors.white
-                                            : Color.fromARGB(68, 255, 254, 254),
-                                      ),
-                                      child: Text(
-                                        "Series",
-                                        style: TextStyle(fontSize: 10),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                      : Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                left: 4.0,
+                                right: 4,
                               ),
-                              ListView.builder(
-                                shrinkWrap: true,
-                                physics: NeverScrollableScrollPhysics(),
-                                itemCount: isSearchMovie == true
-                                    ? movieSearchResults.length
-                                    : tvSearchResults.length,
-                                itemBuilder: (context, index) {
-                                  return MediaCard(
+                              child: Row(
+                                children: [
+                                  PixelButtonM(
+                                    onPressed: () {
+                                      setState(() {
+                                        isSearchMovie = true;
+                                      });
+                                    },
+
+                                    pixelSize: 2,
+                                    color: isSearchMovie == true
+                                        ? Color.fromARGB(255, 245, 24, 24)
+                                        : const Color.fromARGB(
+                                            255,
+                                            104,
+                                            100,
+                                            100,
+                                          ),
+                                    textColor: Colors.black,
+                                    child: Text(
+                                      "Movie",
+                                      style: TextStyle(fontSize: 10),
+                                    ),
+                                  ),
+                                  SizedBox(width: 10),
+                                  PixelButtonM(
+                                    onPressed: () {
+                                      setState(() {
+                                        isSearchMovie = false;
+                                      });
+                                    },
+
+                                    pixelSize: 2,
+                                    color: isSearchMovie == false
+                                        ? Color.fromARGB(255, 245, 24, 24)
+                                        : const Color.fromARGB(
+                                            255,
+                                            104,
+                                            100,
+                                            100,
+                                          ),
+                                    textColor: Colors.black,
+                                    child: Text(
+                                      "Series",
+                                      style: TextStyle(fontSize: 10),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              itemCount: isSearchMovie == true
+                                  ? movieSearchResults.length
+                                  : tvSearchResults.length,
+                              itemBuilder: (context, index) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 5.0,
+                                    bottom: 5,
+                                  ),
+                                  child: MediaCard(
                                     media: isSearchMovie == true
                                         ? movieSearchResults[index]
                                         : tvSearchResults[index],
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
                         ),
                 ],
               ),

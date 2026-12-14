@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:watchie/const.dart';
 import 'package:watchie/pages/details.dart';
+import 'package:watchie/widgets/pixels/Pixel_circular_progress_indicator.dart';
+import 'package:watchie/widgets/pixels/pixel_container.dart';
 
 class MediaCard extends StatelessWidget {
   final Media media;
@@ -19,72 +21,83 @@ class MediaCard extends StatelessWidget {
           ),
         );
       },
-      child: Container(
-        decoration: BoxDecoration(
-          color: const Color.fromARGB(60, 189, 189, 189),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            width: 0.3,
-            color: const Color.fromARGB(143, 190, 190, 190),
-          ),
-        ),
-        margin: EdgeInsets.all(5),
-
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadiusGeometry.circular(10),
-                child: Image.network(
-                  media.poster,
-                  height: 100,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) {
-                      return child;
-                    }
-                    return Center(
-                      child: CircularProgressIndicator(
-                        color: Colors.red,
-                        strokeWidth: 2,
-                      ),
-                    );
-                  },
-                  errorBuilder: (context, error, stackTrace) => Center(
-                    child: Image.asset(
-                      'assets/images/no_image.jpg',
-                      height: 100,
-                    ),
+      child: PixelContainer(
+        color: const Color.fromARGB(255, 218, 210, 199),
+        padding: EdgeInsets.all(0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadiusGeometry.circular(10),
+              child: Image.network(
+                media.poster,
+                height: 100,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child;
+                  }
+                  return Center(
+                    child: PixelCircularProgressIndicator(color: Colors.red),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) => Center(
+                  child: Image.asset(
+                    'assets/images/no_image.jpg',
+                    height: 100,
+                    filterQuality: FilterQuality.none,
                   ),
                 ),
               ),
-              SizedBox(width: 9),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(children: [Text(media.title)]),
-
-                    Text(media.year.toString()),
-                    Wrap(children: [Text(media.description, maxLines: 3)]),
-                  ],
-                ),
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.start,
+            ),
+            SizedBox(width: 9),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Wrap(
                     children: [
-                      Icon(Icons.star_rounded, color: Colors.amber, size: 20),
-                      SizedBox(width: 2),
-                      Text(media.rating.toStringAsFixed(1)),
+                      Text(
+                        media.title.toUpperCase(),
+                        style: TextStyle(
+                          fontWeight: FontWeight(1000),
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  Text(
+                    media.year.toString(),
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+                  ),
+                  Wrap(
+                    children: [
+                      Text(
+                        media.description,
+                        maxLines: 3,
+                        style: TextStyle(fontSize: 10),
+                      ),
                     ],
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.star_rounded, color: Colors.amber, size: 20),
+                    SizedBox(width: 2),
+                    Text(
+                      media.rating.toStringAsFixed(1),
+                      style: TextStyle(fontSize: 10, color: Colors.black),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

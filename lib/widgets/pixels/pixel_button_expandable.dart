@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class PixelButtonUnclickable extends StatefulWidget {
+class PixelButtonExpandable extends StatefulWidget {
   final String label;
 
   /// Pass null to make the button unclickable (disabled)
@@ -14,11 +14,11 @@ class PixelButtonUnclickable extends StatefulWidget {
   final bool isExpanded;
   final double? width;
 
-  const PixelButtonUnclickable({
+  const PixelButtonExpandable({
     super.key,
     required this.label,
     required this.onPressed,
-    this.color = const Color(0xFF4CAF50),
+    required this.color,
     this.disabledColor = const Color(0xFF757575),
     this.borderColor = Colors.black,
     this.textColor = Colors.white,
@@ -29,10 +29,10 @@ class PixelButtonUnclickable extends StatefulWidget {
   });
 
   @override
-  State<PixelButtonUnclickable> createState() => _PixelCurvedButtonState();
+  State<PixelButtonExpandable> createState() => _PixelCurvedButtonState();
 }
 
-class _PixelCurvedButtonState extends State<PixelButtonUnclickable> {
+class _PixelCurvedButtonState extends State<PixelButtonExpandable> {
   bool _isPressed = false;
 
   bool get _isEnabled => widget.onPressed != null;

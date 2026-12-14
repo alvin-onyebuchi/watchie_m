@@ -47,19 +47,20 @@ final Map<String, int> genreMap = {
 int? year1;
 int? year2;
 double rating = 0;
+String rate = (rating * 10).toStringAsFixed(1);
 List<int> movieGenreids = [];
 List<int> tvGenreids = [];
 List<String> tvGenres = [];
 List<String> movieGenres = [];
 Future<http.Response> getRecomendationMovie() async {
-  print('$year1 $year2 $movieGenreids $rating');
+  print('$year1 $year2 $movieGenreids $rate');
   var response = await http.get(
     Uri.parse(
       'https://api.themoviedb.org/3/discover/movie'
       '?primary_release_date.gte=$year1-01-01'
       '&primary_release_date.lte=$year2-12-31'
       '&with_genres=${movieGenreids.join(',')}'
-      '&vote_average.gte=$rating',
+      '&vote_average.gte=$rate',
     ),
     headers: {
       "Authorization": "Bearer $tmbdApiKey",
@@ -118,7 +119,7 @@ Future<http.Response> getRecomendationTv() async {
       '?primary_first_air_date.gte=$year1-01-01'
       '&primary_first_air_date.lte=$year2-12-31'
       '&with_genres=${tvGenreids.join(',')}'
-      '&vote_average.gte=$rating',
+      '&vote_average.gte=$rate',
     ),
     headers: {
       "Authorization": "Bearer $tmbdApiKey",
@@ -176,6 +177,8 @@ void addGenreMovie(String gnre) async {
       return genreMap[e]!;
     }).toList();
     return;
+  } else {
+    movieGenres.remove(gnre);
   }
 }
 
@@ -186,6 +189,8 @@ void addGenreTv(String gnre) async {
       return tvGenreMap[e]!;
     }).toList();
     return;
+  } else {
+    tvGenres.remove(gnre);
   }
 }
 

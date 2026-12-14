@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 class Media {
   int id;
   String mediaType;
@@ -17,6 +19,13 @@ class Media {
     this.year,
     this.rating,
     this.description,
+  );
+}
+
+class Textstyle {
+  static final TextStyle buttonTextstyle = TextStyle(
+    fontSize: 11,
+    fontWeight: FontWeight(1000),
   );
 }
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class PixelButtonExpandable extends StatefulWidget {
-  final String label;
+class PixelButtonUnclickable extends StatefulWidget {
+  final Widget child;
 
   /// Pass null to make the button unclickable (disabled)
   final VoidCallback? onPressed;
@@ -14,9 +14,9 @@ class PixelButtonExpandable extends StatefulWidget {
   final bool isExpanded;
   final double? width;
 
-  const PixelButtonExpandable({
+  const PixelButtonUnclickable({
     super.key,
-    required this.label,
+    required this.child,
     required this.onPressed,
     this.color = const Color(0xFF4CAF50),
     this.disabledColor = const Color(0xFF757575),
@@ -29,10 +29,10 @@ class PixelButtonExpandable extends StatefulWidget {
   });
 
   @override
-  State<PixelButtonExpandable> createState() => _PixelCurvedButtonState();
+  State<PixelButtonUnclickable> createState() => _PixelCurvedButtonState();
 }
 
-class _PixelCurvedButtonState extends State<PixelButtonExpandable> {
+class _PixelCurvedButtonState extends State<PixelButtonUnclickable> {
   bool _isPressed = false;
 
   bool get _isEnabled => widget.onPressed != null;
@@ -47,9 +47,6 @@ class _PixelCurvedButtonState extends State<PixelButtonExpandable> {
     // Keep button visually depressed or flat when disabled
     final bool showPressed = !_isEnabled || _isPressed;
     final Color activeColor = _isEnabled ? widget.color : widget.disabledColor;
-    final Color activeTextColor = _isEnabled
-        ? widget.textColor
-        : widget.disabledTextColor;
 
     return GestureDetector(
       onTapDown: _isEnabled ? (_) => setState(() => _isPressed = true) : null,
@@ -79,24 +76,7 @@ class _PixelCurvedButtonState extends State<PixelButtonExpandable> {
               padding: EdgeInsets.symmetric(horizontal: p * 6, vertical: p * 4),
               child: Center(
                 widthFactor: targetWidth == null ? 1.0 : null,
-                child: Text(
-                  widget.label.toUpperCase(),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: activeTextColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    letterSpacing: 1.5,
-                    shadows: _isEnabled
-                        ? [
-                            Shadow(
-                              color: Colors.black54,
-                              offset: Offset(p / 2, p / 2),
-                            ),
-                          ]
-                        : null,
-                  ),
-                ),
+                child: widget.child,
               ),
             ),
           ),

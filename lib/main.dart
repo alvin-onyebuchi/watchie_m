@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:watchie/data/notifiers.dart';
 import 'package:watchie/pages/onbording1.dart';
 
@@ -23,8 +24,9 @@ class _MyAppState extends State<MyApp> {
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.white,
-            brightness: darkMode ? Brightness.dark : Brightness.light,
+            brightness: darkMode ? Brightness.light : Brightness.light,
           ),
+          textTheme: GoogleFonts.pressStart2pTextTheme(),
         ),
         home: Onbording(),
       ),

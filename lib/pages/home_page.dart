@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:watchie/const.dart';
 import 'package:watchie/data/search_engine.dart';
 import 'package:watchie/widgets/media_card.dart';
+import 'package:watchie/widgets/pixels/pixel_botton.dart';
+import 'package:watchie/widgets/pixels/pixel_searchbar.dart';
 import 'package:watchie/widgets/recommended_movie_carouesl.dart';
 import 'package:watchie/widgets/recommended_tv_corousel.dart';
 import 'package:watchie/widgets/trending_movie_carousel.dart';
@@ -79,8 +81,13 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(centerTitle: true, backgroundColor: Colors.black),
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text(
+          'VICUNA HUB',
+          style: TextStyle(fontWeight: FontWeight(1000)),
+        ),
+      ),
 
       body: Padding(
         padding: const EdgeInsets.only(right: 8, left: 8, top: 8),
@@ -93,39 +100,42 @@ class _HomePageState extends State<HomePage> {
                 children: [
                   SizedBox(),
                   Text(
-                    'Your Recomendations',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                    'FOR YOU',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 10,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                   Row(
                     children: [
-                      OutlinedButton(
+                      PixelButtonM(
                         onPressed: () {
                           setState(() {
                             isRecommendedMovie = true;
                           });
                         },
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: isRecommendedMovie
-                              ? Color.fromARGB(68, 255, 2, 2)
-                              : const Color.fromARGB(0, 0, 0, 0),
-                          foregroundColor: Colors.white,
-                        ),
-                        child: Text("Movie"),
+                        color: isRecommendedMovie == true
+                            ? Color.fromARGB(255, 245, 24, 24)
+                            : const Color.fromARGB(255, 104, 100, 100),
+                        textColor: Colors.black,
+                        pixelSize: 2,
+                        child: Text('Movie'),
                       ),
+
                       SizedBox(width: 10),
-                      OutlinedButton(
+                      PixelButtonM(
                         onPressed: () {
                           setState(() {
                             isRecommendedMovie = false;
                           });
                         },
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: isRecommendedMovie == false
-                              ? Color.fromARGB(68, 255, 0, 0)
-                              : const Color.fromARGB(0, 0, 0, 0),
-                          foregroundColor: Colors.white,
-                        ),
-                        child: Text("Series"),
+                        color: isRecommendedMovie == false
+                            ? Color.fromARGB(255, 245, 24, 24)
+                            : const Color.fromARGB(255, 104, 100, 100),
+                        textColor: Colors.black,
+                        pixelSize: 2,
+                        child: Text('Series'),
                       ),
                     ],
                   ),
@@ -148,45 +158,48 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ],
                         )
-                      : isRecommendedMovie
+                      : isRecommendedMovie == true
                       ? RecommendedMovieCarouesl()
                       : RecommendedTvCorousel(),
 
                   SizedBox(height: 10),
                   Text(
-                    'Trending',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                    'TRENDING',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 10,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                   Row(
                     children: [
-                      OutlinedButton(
+                      PixelButtonM(
                         onPressed: () {
                           setState(() {
                             isTrendingMovie = true;
                           });
                         },
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: isTrendingMovie == true
-                              ? Color.fromARGB(68, 255, 2, 2)
-                              : const Color.fromARGB(0, 0, 0, 0),
-                          foregroundColor: Colors.white,
-                        ),
-                        child: Text("Movie"),
+                        color: isTrendingMovie == true
+                            ? Color.fromARGB(255, 245, 24, 24)
+                            : const Color.fromARGB(255, 104, 100, 100),
+                        textColor: Colors.black,
+                        pixelSize: 2,
+                        child: Text('Movie'),
                       ),
+
                       SizedBox(width: 10),
-                      OutlinedButton(
+                      PixelButtonM(
                         onPressed: () {
                           setState(() {
                             isTrendingMovie = false;
                           });
                         },
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: isTrendingMovie == false
-                              ? Color.fromARGB(68, 248, 248, 248)
-                              : const Color.fromARGB(0, 0, 0, 0),
-                          foregroundColor: Colors.white,
-                        ),
-                        child: Text("Series"),
+                        color: isTrendingMovie == false
+                            ? Color.fromARGB(255, 245, 24, 24)
+                            : const Color.fromARGB(255, 104, 100, 100),
+                        textColor: Colors.black,
+                        pixelSize: 2,
+                        child: Text('Series'),
                       ),
                     ],
                   ),
