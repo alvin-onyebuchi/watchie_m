@@ -59,7 +59,7 @@ Future<http.Response> getRecomendationMovie() async {
       'https://api.themoviedb.org/3/discover/movie'
       '?primary_release_date.gte=$year1-01-01'
       '&primary_release_date.lte=$year2-12-31'
-      '&with_genres=${movieGenreids.join(',')}'
+      '&with_genres=${movieGenreids.join('|')}'
       '&vote_average.gte=$rate',
     ),
     headers: {
@@ -118,7 +118,7 @@ Future<http.Response> getRecomendationTv() async {
       'https://api.themoviedb.org/3/discover/tv'
       '?primary_first_air_date.gte=$year1-01-01'
       '&primary_first_air_date.lte=$year2-12-31'
-      '&with_genres=${tvGenreids.join(',')}'
+      '&with_genres=${tvGenreids.join('|')}'
       '&vote_average.gte=$rate',
     ),
     headers: {

@@ -5,7 +5,7 @@ class PixelButtonM extends StatefulWidget {
   final VoidCallback onPressed;
   final Color color;
   final Color borderColor;
-  final Color textColor;
+
   final double pixelSize;
 
   const PixelButtonM({
@@ -14,7 +14,6 @@ class PixelButtonM extends StatefulWidget {
     required this.onPressed,
     required this.color,
     this.borderColor = Colors.black,
-    required this.textColor,
     required this.pixelSize,
   });
 

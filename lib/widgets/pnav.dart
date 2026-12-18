@@ -18,14 +18,15 @@ class _PnavState extends State<Pnav> {
       builder: (BuildContext context, dynamic navigator, Widget? child) {
         return PixelNavBar(
           currentIndex: navigator,
-          activeTabColor: const Color(0xFFE53935),
+          backgroundColor: const Color.fromARGB(255, 255, 244, 219),
+          activeTabColor: Color.fromARGB(255, 245, 24, 24),
           onTap: (value) {
             navigationNotifier.value = value;
           },
           items: const [
-            PixelNavItem(icon: Icon(Pixel.home), label: 'Movies'),
+            PixelNavItem(icon: Icon(Pixel.home), label: 'Home'),
             PixelNavItem(icon: Icon(Pixel.search), label: 'Explore'),
-            PixelNavItem(icon: Icon(Pixel.bookmark), label: 'Watchlist'),
+            PixelNavItem(icon: Icon(Pixel.bookmark), label: 'list'),
           ],
         );
       },

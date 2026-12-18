@@ -1,11 +1,12 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
+
 import 'package:watchie/const.dart';
 import 'package:watchie/data/search_engine.dart';
-import 'package:watchie/widgets/media_card.dart';
 import 'package:watchie/widgets/pixels/pixel_botton.dart';
-import 'package:watchie/widgets/pixels/pixel_searchbar.dart';
+import 'package:watchie/widgets/pixels/pixel_container.dart';
+import 'package:watchie/widgets/popular_movie_carousel.dart';
+import 'package:watchie/widgets/popular_tv_carousel.dart';
 import 'package:watchie/widgets/recommended_movie_carouesl.dart';
 import 'package:watchie/widgets/recommended_tv_corousel.dart';
 import 'package:watchie/widgets/trending_movie_carousel.dart';
@@ -26,6 +27,7 @@ class _HomePageState extends State<HomePage> {
   int searchRequedtId = 0;
   bool isTrendingMovie = true;
   bool isRecommendedMovie = true;
+  bool isPopularMovie = true;
   bool isSearchMovie = true;
   bool isSearching = false;
   String? searchError;
@@ -81,11 +83,36 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 255, 244, 219),
       appBar: AppBar(
+        backgroundColor: const Color.fromARGB(255, 255, 244, 219),
         centerTitle: true,
-        title: Text(
-          'VICUNA HUB',
-          style: TextStyle(fontWeight: FontWeight(1000)),
+        title: Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              'VICUNA',
+              style: TextStyle(
+                color: Color.fromARGB(255, 245, 24, 24),
+                fontWeight: FontWeight(1000),
+              ),
+            ),
+            PixelContainer(
+              width: 100,
+              color: Color.fromARGB(255, 245, 24, 24),
+              padding: EdgeInsets.all(0),
+              pixelSize: 2,
+              child: Center(
+                child: Text(
+                  'HUB',
+                  style: TextStyle(
+                    color: const Color.fromARGB(255, 255, 244, 219),
+                    fontWeight: FontWeight(1000),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
 
@@ -107,7 +134,7 @@ class _HomePageState extends State<HomePage> {
                       decoration: TextDecoration.underline,
                     ),
                   ),
-                  Row(
+                  Wrap(
                     children: [
                       PixelButtonM(
                         onPressed: () {
@@ -118,7 +145,7 @@ class _HomePageState extends State<HomePage> {
                         color: isRecommendedMovie == true
                             ? Color.fromARGB(255, 245, 24, 24)
                             : const Color.fromARGB(255, 104, 100, 100),
-                        textColor: Colors.black,
+
                         pixelSize: 2,
                         child: Text('Movie'),
                       ),
@@ -133,7 +160,7 @@ class _HomePageState extends State<HomePage> {
                         color: isRecommendedMovie == false
                             ? Color.fromARGB(255, 245, 24, 24)
                             : const Color.fromARGB(255, 104, 100, 100),
-                        textColor: Colors.black,
+
                         pixelSize: 2,
                         child: Text('Series'),
                       ),
@@ -171,7 +198,7 @@ class _HomePageState extends State<HomePage> {
                       decoration: TextDecoration.underline,
                     ),
                   ),
-                  Row(
+                  Wrap(
                     children: [
                       PixelButtonM(
                         onPressed: () {
@@ -182,7 +209,7 @@ class _HomePageState extends State<HomePage> {
                         color: isTrendingMovie == true
                             ? Color.fromARGB(255, 245, 24, 24)
                             : const Color.fromARGB(255, 104, 100, 100),
-                        textColor: Colors.black,
+
                         pixelSize: 2,
                         child: Text('Movie'),
                       ),
@@ -197,7 +224,7 @@ class _HomePageState extends State<HomePage> {
                         color: isTrendingMovie == false
                             ? Color.fromARGB(255, 245, 24, 24)
                             : const Color.fromARGB(255, 104, 100, 100),
-                        textColor: Colors.black,
+
                         pixelSize: 2,
                         child: Text('Series'),
                       ),
@@ -208,6 +235,53 @@ class _HomePageState extends State<HomePage> {
                       : isTrendingMovie
                       ? MovieCarousel()
                       : TvCarousel(),
+                  SizedBox(height: 10),
+                  Text(
+                    'POPULAR',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 10,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                  Wrap(
+                    children: [
+                      PixelButtonM(
+                        onPressed: () {
+                          setState(() {
+                            isPopularMovie = true;
+                          });
+                        },
+                        color: isPopularMovie == true
+                            ? Color.fromARGB(255, 245, 24, 24)
+                            : const Color.fromARGB(255, 104, 100, 100),
+
+                        pixelSize: 2,
+                        child: Text('Movie'),
+                      ),
+
+                      SizedBox(width: 10),
+                      PixelButtonM(
+                        onPressed: () {
+                          setState(() {
+                            isPopularMovie = false;
+                          });
+                        },
+                        color: isPopularMovie == false
+                            ? Color.fromARGB(255, 245, 24, 24)
+                            : const Color.fromARGB(255, 104, 100, 100),
+
+                        pixelSize: 2,
+                        child: Text('Series'),
+                      ),
+                    ],
+                  ),
+                  popularTv.isEmpty
+                      ? Text('dddddddd')
+                      : isPopularMovie
+                      ? PopularMovieCarousel()
+                      : PopularTvCarousel(),
+                  SizedBox(height: 100),
                 ],
               ),
             ],

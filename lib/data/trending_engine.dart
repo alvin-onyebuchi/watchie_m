@@ -43,7 +43,7 @@ final Map<int, String> genreMapId = {
   10752: 'War',
   37: 'Western',
 };
-Future<void> getTrending() async {
+Future<void> getTrendingMovie() async {
   var response = await http.get(
     Uri.parse('https://api.themoviedb.org/3/trending/movie/day'),
     headers: {
@@ -51,7 +51,7 @@ Future<void> getTrending() async {
       "accept": "application/json",
     },
   );
-  print('statusCode: ${response.statusCode}');
+  print('trend movie statusCode: ${response.statusCode}');
   Map<String, dynamic> data = jsonDecode(response.body);
   List<dynamic> results = data["results"];
 
@@ -92,7 +92,7 @@ Future<void> getTrendingTv() async {
       "accept": "application/json",
     },
   );
-  print('statusCode: ${response.statusCode}');
+  print('trnd tv statusCode: ${response.statusCode}');
   Map<String, dynamic> data = jsonDecode(response.body);
   List<dynamic> results = data["results"];
 

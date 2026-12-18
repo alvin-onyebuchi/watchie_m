@@ -38,5 +38,7 @@ final List<Media> watchlistMovie = [];
 final List<Media> watchlistTv = [];
 List<Media> trendingMovie = [];
 List<Media> trendingTv = [];
+final List<Media> popularMovie = [];
+final List<Media> popularTv = [];
 final List<Media> watchedMovies = [];
 final List<Media> watchedTvs = [];

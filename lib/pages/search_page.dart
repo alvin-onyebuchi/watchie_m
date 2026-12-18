@@ -6,6 +6,7 @@ import 'package:watchie/data/search_engine.dart';
 import 'package:watchie/widgets/media_card.dart';
 import 'package:watchie/widgets/pixels/Pixel_circular_progress_indicator.dart';
 import 'package:watchie/widgets/pixels/pixel_botton.dart';
+import 'package:watchie/widgets/pixels/pixel_container.dart';
 import 'package:watchie/widgets/pixels/pixel_searchbar.dart';
 
 class SearchPage extends StatefulWidget {
@@ -77,12 +78,29 @@ class _SearchPageState extends State<SearchPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 255, 244, 219),
       appBar: AppBar(
+        backgroundColor: const Color.fromARGB(255, 255, 244, 219),
         toolbarHeight: 100,
         title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text("SEARCH", style: TextStyle(fontWeight: FontWeight(1000))),
+            PixelContainer(
+              color: Color.fromARGB(255, 245, 24, 24),
+              padding: EdgeInsets.all(0),
+              width: 190,
+              pixelSize: 2,
+              child: Center(
+                child: Text(
+                  "EXPLORE",
+                  style: TextStyle(
+                    fontWeight: FontWeight(1000),
+                    color: const Color.fromARGB(255, 255, 244, 219),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 5),
             PixelSearchBar(onChanged: onSearchChanged),
           ],
         ),
@@ -136,7 +154,6 @@ class _SearchPageState extends State<SearchPage> {
                                             100,
                                             100,
                                           ),
-                                    textColor: Colors.black,
                                     child: Text(
                                       "Movie",
                                       style: TextStyle(fontSize: 10),
@@ -159,7 +176,7 @@ class _SearchPageState extends State<SearchPage> {
                                             100,
                                             100,
                                           ),
-                                    textColor: Colors.black,
+
                                     child: Text(
                                       "Series",
                                       style: TextStyle(fontSize: 10),
@@ -176,10 +193,7 @@ class _SearchPageState extends State<SearchPage> {
                                   : tvSearchResults.length,
                               itemBuilder: (context, index) {
                                 return Padding(
-                                  padding: const EdgeInsets.only(
-                                    top: 5.0,
-                                    bottom: 5,
-                                  ),
+                                  padding: const EdgeInsets.only(bottom: 5),
                                   child: MediaCard(
                                     media: isSearchMovie == true
                                         ? movieSearchResults[index]

@@ -16,7 +16,7 @@ class _RecommendedMovieCaroueslState extends State<RecommendedMovieCarouesl> {
   @override
   Widget build(BuildContext context) {
     return PixelContainer(
-      color: Color.fromARGB(115, 245, 24, 24),
+      color: Color.fromARGB(255, 245, 24, 24),
       padding: EdgeInsets.all(0),
       child: SizedBox(
         height: 150,

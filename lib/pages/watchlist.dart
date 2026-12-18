@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:pixelarticons/pixelarticons.dart';
 import 'package:watchie/const.dart';
 import 'package:watchie/data/notifiers.dart';
 import 'package:watchie/pages/details.dart';
 import 'package:watchie/pages/media_list_page.dart';
+import 'package:watchie/widgets/pixels/pixel_botton.dart';
+import 'package:watchie/widgets/pixels/pixel_container.dart';
 
 class Watchlist extends StatefulWidget {
   const Watchlist({super.key});
@@ -22,11 +25,37 @@ class _WatchlistState extends State<Watchlist> {
       valueListenable: watched,
       builder: (context, value, child) {
         return Scaffold(
-          backgroundColor: Colors.black,
+          backgroundColor: const Color.fromARGB(255, 255, 244, 219),
           appBar: AppBar(
-            title: Text("Your lists"),
+            backgroundColor: const Color.fromARGB(255, 255, 244, 219),
+            title: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'YOUR',
+                  style: TextStyle(
+                    color: Color.fromARGB(255, 245, 24, 24),
+                    fontWeight: FontWeight(1000),
+                  ),
+                ),
+                PixelContainer(
+                  color: Color.fromARGB(255, 245, 24, 24),
+                  padding: EdgeInsets.all(0),
+                  pixelSize: 2,
+                  width: 120,
+                  child: Center(
+                    child: Text(
+                      "LISTS",
+                      style: TextStyle(
+                        color: const Color.fromARGB(255, 255, 244, 219),
+                        fontWeight: FontWeight(1000),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
             centerTitle: true,
-            backgroundColor: Colors.black,
           ),
           body: Padding(
             padding: const EdgeInsets.all(8.0),
@@ -39,258 +68,343 @@ class _WatchlistState extends State<Watchlist> {
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              listType,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) {
-                                      return MediaListPage(
-                                        list: isWatchMovie == true
-                                            ? watchlistMovie
-                                            : watchlistTv,
-                                        listType: listType,
-                                      );
-                                    },
+                        watchlistMovie.isEmpty && watchlistTv.isEmpty
+                            ? Center(child: Text('data'))
+                            : Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        listType,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 10,
+                                          decoration: TextDecoration.underline,
+                                        ),
+                                      ),
+                                      PixelButtonM(
+                                        color: Color.fromARGB(255, 245, 24, 24),
+                                        pixelSize: 1,
+
+                                        onPressed: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) {
+                                                return MediaListPage(
+                                                  list: isWatchMovie == true
+                                                      ? watchlistMovie
+                                                      : watchlistTv,
+                                                  listType: listType,
+                                                );
+                                              },
+                                            ),
+                                          );
+                                        },
+                                        child: Icon(
+                                          Icons.arrow_forward_ios_rounded,
+                                          size: 15,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                );
-                              },
-                              icon: Icon(Icons.arrow_forward_ios_rounded),
-                            ),
-                          ],
-                        ),
+                                  Row(
+                                    children: [
+                                      PixelButtonM(
+                                        onPressed: () {
+                                          setState(() {
+                                            isWatchMovie = true;
+                                          });
+                                        },
+                                        color: isWatchMovie == true
+                                            ? Color.fromARGB(255, 245, 24, 24)
+                                            : const Color.fromARGB(
+                                                255,
+                                                104,
+                                                100,
+                                                100,
+                                              ),
 
-                        Row(
-                          children: [
-                            OutlinedButton(
-                              onPressed: () {
-                                setState(() {
-                                  isWatchMovie = true;
-                                });
-                              },
-                              style: OutlinedButton.styleFrom(
-                                backgroundColor: isWatchMovie == true
-                                    ? Color.fromARGB(68, 255, 2, 2)
-                                    : const Color.fromARGB(0, 0, 0, 0),
-                                foregroundColor: Colors.white,
-                              ),
-                              child: Text("Movie"),
-                            ),
-                            SizedBox(width: 10),
-                            OutlinedButton(
-                              onPressed: () {
-                                setState(() {
-                                  isWatchMovie = false;
-                                });
-                              },
-                              style: OutlinedButton.styleFrom(
-                                backgroundColor: isWatchMovie == false
-                                    ? Color.fromARGB(68, 248, 248, 248)
-                                    : const Color.fromARGB(0, 0, 0, 0),
-                                foregroundColor: Colors.white,
-                              ),
-                              child: Text("Series"),
-                            ),
-                          ],
-                        ),
+                                        pixelSize: 2,
+                                        child: Text('Movie'),
+                                      ),
 
-                        SizedBox(
-                          height: 170,
-                          child: CarouselView(
-                            shape: ContinuousRectangleBorder(
-                              borderRadius: BorderRadiusGeometry.circular(20),
-                            ),
-                            onTap: (value) {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) {
-                                    return Details(
-                                      media: isWatchMovie
-                                          ? watchlistMovie[value]
-                                          : watchlistTv[value],
-                                    );
-                                  },
-                                ),
-                              );
-                            },
+                                      SizedBox(width: 10),
+                                      PixelButtonM(
+                                        onPressed: () {
+                                          setState(() {
+                                            isWatchMovie = false;
+                                          });
+                                        },
+                                        color: isWatchMovie == false
+                                            ? Color.fromARGB(255, 245, 24, 24)
+                                            : const Color.fromARGB(
+                                                255,
+                                                104,
+                                                100,
+                                                100,
+                                              ),
+                                        pixelSize: 2,
+                                        child: Text('Series'),
+                                      ),
+                                    ],
+                                  ),
 
-                            itemExtent: 120,
-                            itemSnapping: true,
-                            children: List.generate(
-                              isWatchMovie == true
-                                  ? watchlistMovie.length
-                                  : watchlistTv.length,
-                              (index) {
-                                return Card(
-                                  //shape: Border.all(style: BorderStyle.none),
-                                  margin: EdgeInsets.all(0),
-                                  child: ClipRRect(
-                                    child: Image.network(
-                                      isWatchMovie == true
-                                          ? watchlistMovie[index].poster
-                                          : watchlistTv[index].poster,
-                                      fit: BoxFit.cover,
-                                      loadingBuilder:
-                                          (context, child, loadingProgress) {
-                                            if (loadingProgress == null) {
-                                              return child;
-                                            }
-                                            return Center(
-                                              child: CircularProgressIndicator(
-                                                color: Colors.red,
-                                                strokeWidth: 2,
+                                  PixelContainer(
+                                    padding: EdgeInsets.all(0),
+                                    color: Color.fromARGB(255, 245, 24, 24),
+                                    child: SizedBox(
+                                      height: 170,
+                                      child: CarouselView(
+                                        shape: ContinuousRectangleBorder(
+                                          borderRadius:
+                                              BorderRadiusGeometry.circular(20),
+                                        ),
+                                        onTap: (value) {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) {
+                                                return Details(
+                                                  media: isWatchMovie
+                                                      ? watchlistMovie[value]
+                                                      : watchlistTv[value],
+                                                );
+                                              },
+                                            ),
+                                          );
+                                        },
+
+                                        itemExtent: 120,
+                                        itemSnapping: true,
+                                        children: List.generate(
+                                          isWatchMovie == true
+                                              ? watchlistMovie.length
+                                              : watchlistTv.length,
+                                          (index) {
+                                            return Card(
+                                              //shape: Border.all(style: BorderStyle.none),
+                                              margin: EdgeInsets.all(0),
+                                              child: ClipRRect(
+                                                child: Image.network(
+                                                  isWatchMovie == true
+                                                      ? watchlistMovie[index]
+                                                            .poster
+                                                      : watchlistTv[index]
+                                                            .poster,
+                                                  fit: BoxFit.cover,
+                                                  loadingBuilder:
+                                                      (
+                                                        context,
+                                                        child,
+                                                        loadingProgress,
+                                                      ) {
+                                                        if (loadingProgress ==
+                                                            null) {
+                                                          return child;
+                                                        }
+                                                        return Center(
+                                                          child:
+                                                              CircularProgressIndicator(
+                                                                color:
+                                                                    Colors.red,
+                                                                strokeWidth: 2,
+                                                              ),
+                                                        );
+                                                      },
+                                                  errorBuilder:
+                                                      (
+                                                        context,
+                                                        error,
+                                                        stackTrace,
+                                                      ) => Center(
+                                                        child: Icon(
+                                                          Icons.broken_image,
+                                                        ),
+                                                      ),
+                                                ),
                                               ),
                                             );
                                           },
-                                      errorBuilder:
-                                          (context, error, stackTrace) =>
-                                              Center(
-                                                child: Icon(Icons.broken_image),
-                                              ),
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                );
-                              },
-                            ),
-                          ),
-                        ),
+                                ],
+                              ),
+
                         SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              listType2,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) {
-                                      return MediaListPage(
-                                        list: isWatchedMovie == true
-                                            ? watchedMovies
-                                            : watchedTvs,
-                                        listType: listType2,
-                                      );
-                                    },
+                        watchedMovies.isEmpty && watchedTvs.isEmpty
+                            ? Center(child: Text('data'))
+                            : Column(
+                                children: [
+                                  Row(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        listType2,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 10,
+                                          decoration: TextDecoration.underline,
+                                        ),
+                                      ),
+                                      PixelButtonM(
+                                        color: Color.fromARGB(255, 245, 24, 24),
+
+                                        pixelSize: 1,
+                                        onPressed: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) {
+                                                return MediaListPage(
+                                                  list: isWatchedMovie == true
+                                                      ? watchedMovies
+                                                      : watchedTvs,
+                                                  listType: listType2,
+                                                );
+                                              },
+                                            ),
+                                          );
+                                        },
+                                        child: Icon(
+                                          Icons.arrow_forward_ios_rounded,
+                                          size: 15,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                );
-                              },
-                              icon: Icon(Icons.arrow_forward_ios_rounded),
-                            ),
-                          ],
-                        ),
 
-                        Row(
-                          children: [
-                            OutlinedButton(
-                              onPressed: () {
-                                setState(() {
-                                  isWatchedMovie = true;
-                                });
-                              },
-                              style: OutlinedButton.styleFrom(
-                                backgroundColor: isWatchedMovie == true
-                                    ? Color.fromARGB(68, 255, 2, 2)
-                                    : const Color.fromARGB(0, 0, 0, 0),
-                                foregroundColor: Colors.white,
-                              ),
-                              child: Text("Movie"),
-                            ),
-                            SizedBox(width: 10),
-                            OutlinedButton(
-                              onPressed: () {
-                                setState(() {
-                                  isWatchedMovie = false;
-                                });
-                              },
-                              style: OutlinedButton.styleFrom(
-                                backgroundColor: isWatchedMovie == false
-                                    ? Color.fromARGB(68, 248, 248, 248)
-                                    : const Color.fromARGB(0, 0, 0, 0),
-                                foregroundColor: Colors.white,
-                              ),
-                              child: Text("Series"),
-                            ),
-                          ],
-                        ),
+                                  Row(
+                                    children: [
+                                      PixelButtonM(
+                                        onPressed: () {
+                                          setState(() {
+                                            isWatchedMovie = true;
+                                          });
+                                        },
+                                        color: isWatchedMovie == true
+                                            ? Color.fromARGB(255, 245, 24, 24)
+                                            : const Color.fromARGB(
+                                                255,
+                                                104,
+                                                100,
+                                                100,
+                                              ),
 
-                        SizedBox(
-                          height: 170,
-                          child: CarouselView(
-                            shape: ContinuousRectangleBorder(
-                              borderRadius: BorderRadiusGeometry.circular(20),
-                            ),
-                            onTap: (value) {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) {
-                                    return Details(
-                                      media: isWatchedMovie
-                                          ? watchedMovies[value]
-                                          : watchedTvs[value],
-                                    );
-                                  },
-                                ),
-                              );
-                            },
-                            itemExtent: 120,
-                            itemSnapping: true,
-                            children: List.generate(
-                              isWatchedMovie == true
-                                  ? watchedMovies.length
-                                  : watchedTvs.length,
-                              (index) {
-                                return Card(
-                                  //  shape: Border.all(style: BorderStyle.none),
-                                  margin: EdgeInsets.all(0),
-                                  child: ClipRRect(
-                                    child: Image.network(
-                                      isWatchedMovie == true
-                                          ? watchedMovies[index].poster
-                                          : watchedTvs[index].poster,
-                                      fit: BoxFit.cover,
-                                      loadingBuilder:
-                                          (context, child, loadingProgress) {
-                                            if (loadingProgress == null) {
-                                              return child;
-                                            }
-                                            return Center(
-                                              child: CircularProgressIndicator(
-                                                color: Colors.red,
-                                                strokeWidth: 2,
+                                        pixelSize: 2,
+                                        child: Text('Movie'),
+                                      ),
+
+                                      SizedBox(width: 10),
+                                      PixelButtonM(
+                                        onPressed: () {
+                                          setState(() {
+                                            isWatchedMovie = false;
+                                          });
+                                        },
+                                        color: isWatchedMovie == false
+                                            ? Color.fromARGB(255, 245, 24, 24)
+                                            : const Color.fromARGB(
+                                                255,
+                                                104,
+                                                100,
+                                                100,
+                                              ),
+                                        pixelSize: 2,
+                                        child: Text('Series'),
+                                      ),
+                                    ],
+                                  ),
+
+                                  PixelContainer(
+                                    padding: EdgeInsets.all(0),
+                                    color: Color.fromARGB(255, 245, 24, 24),
+                                    child: SizedBox(
+                                      height: 170,
+                                      child: CarouselView(
+                                        shape: ContinuousRectangleBorder(
+                                          borderRadius:
+                                              BorderRadiusGeometry.circular(20),
+                                        ),
+                                        onTap: (value) {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) {
+                                                return Details(
+                                                  media: isWatchedMovie
+                                                      ? watchedMovies[value]
+                                                      : watchedTvs[value],
+                                                );
+                                              },
+                                            ),
+                                          );
+                                        },
+                                        itemExtent: 120,
+                                        itemSnapping: true,
+                                        children: List.generate(
+                                          isWatchedMovie == true
+                                              ? watchedMovies.length
+                                              : watchedTvs.length,
+                                          (index) {
+                                            return Card(
+                                              //  shape: Border.all(style: BorderStyle.none),
+                                              margin: EdgeInsets.all(0),
+                                              child: ClipRRect(
+                                                child: Image.network(
+                                                  isWatchedMovie == true
+                                                      ? watchedMovies[index]
+                                                            .poster
+                                                      : watchedTvs[index]
+                                                            .poster,
+                                                  fit: BoxFit.cover,
+                                                  loadingBuilder:
+                                                      (
+                                                        context,
+                                                        child,
+                                                        loadingProgress,
+                                                      ) {
+                                                        if (loadingProgress ==
+                                                            null) {
+                                                          return child;
+                                                        }
+                                                        return Center(
+                                                          child:
+                                                              CircularProgressIndicator(
+                                                                color:
+                                                                    Colors.red,
+                                                                strokeWidth: 2,
+                                                              ),
+                                                        );
+                                                      },
+                                                  errorBuilder:
+                                                      (
+                                                        context,
+                                                        error,
+                                                        stackTrace,
+                                                      ) => Center(
+                                                        child: Icon(
+                                                          Icons.broken_image,
+                                                        ),
+                                                      ),
+                                                ),
                                               ),
                                             );
                                           },
-                                      errorBuilder:
-                                          (context, error, stackTrace) =>
-                                              Center(
-                                                child: Icon(Icons.broken_image),
-                                              ),
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                );
-                              },
-                            ),
-                          ),
-                        ),
+                                ],
+                              ),
+                        SizedBox(height: 100),
                       ],
                     )
                   : Center(child: Text("Your lists are empty")),

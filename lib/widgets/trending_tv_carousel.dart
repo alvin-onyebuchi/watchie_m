@@ -16,7 +16,7 @@ class _TvCarouselState extends State<TvCarousel> {
   Widget build(BuildContext context) {
     return PixelContainer(
       padding: EdgeInsets.all(0),
-      color: Color.fromARGB(115, 245, 24, 24),
+      color: Color.fromARGB(255, 245, 24, 24),
       child: SizedBox(
         height: 170,
         child: CarouselView(

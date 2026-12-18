@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:pixelarticons/pixel.dart';
 import 'package:pixelify_flutter/pixelify_flutter.dart';
+
 import 'package:watchie/const.dart';
+import 'package:watchie/data/popular_engine.dart';
 import 'package:watchie/data/recommendation_engine.dart';
 import 'package:watchie/data/trending_engine.dart';
 import 'package:watchie/view/widget_tree.dart';
@@ -22,15 +24,34 @@ class _OnbordingState extends State<Onbording> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //backgroundColor: Colors.black,
+      backgroundColor: const Color.fromARGB(255, 255, 244, 219),
       appBar: AppBar(
-        title: Text(
-          'ADD PREFERENCES',
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight(1000),
-            color: Colors.black,
-          ),
+        backgroundColor: const Color.fromARGB(255, 255, 244, 219),
+        title: Row(
+          mainAxisAlignment: .center,
+          children: [
+            Text(
+              'ADD',
+              style: TextStyle(
+                fontWeight: FontWeight(1000),
+                color: Color.fromARGB(255, 245, 24, 24),
+              ),
+            ),
+            SizedBox(width: 5),
+            PixelContainer(
+              color: Color.fromARGB(255, 245, 24, 24),
+              padding: EdgeInsets.all(0),
+              pixelSize: 2,
+              width: 140,
+              child: Text(
+                'TASTES',
+                style: TextStyle(
+                  fontWeight: FontWeight(1000),
+                  color: const Color.fromARGB(255, 255, 244, 219),
+                ),
+              ),
+            ),
+          ],
         ),
 
         //actions: [TextButton(onPressed: () {}, child: Text('Skip'))],
@@ -72,17 +93,15 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('Action')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('Action')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Pixel Alpaca Action Hero.png',
+                                    'assets/images/Pixel Art Fist Impact Badge.png',
+                                    height: 30,
                                     filterQuality: FilterQuality.none,
-                                    height: 60,
                                   ),
                                   Text(
                                     'ACTION',
@@ -104,17 +123,15 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('Horror')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('Horror')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Spooky Ghost Alpaca Mascot.png',
+                                    'assets/images/Pixel Art Ghost with Glowing Red Eyes.png',
                                     filterQuality: FilterQuality.none,
-                                    height: 60,
+                                    height: 30,
                                   ),
                                   Text(
                                     'HORROR',
@@ -136,16 +153,14 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('Thriller')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('Thriller')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Pixel Alpaca Detective with Flashlight.png',
-                                    height: 60,
+                                    'assets/images/Menacing Red Pixel Eye.png',
+                                    height: 30,
                                     filterQuality: .none,
                                   ),
 
@@ -169,16 +184,14 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('Comedy')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('Comedy')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Laughing Alpaca Comedy Icon.png',
-                                    height: 60,
+                                    'assets/images/Pixel Art Laughing Theatre Mask.png',
+                                    height: 30,
                                     filterQuality: FilterQuality.none,
                                   ),
                                   Text(
@@ -201,16 +214,14 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('War')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('War')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Battle Llama_ Redline Assault.png',
-                                    height: 60,
+                                    'assets/images/Pixel Art Combat Gear Emblem.png',
+                                    height: 30,
                                     filterQuality: FilterQuality.none,
                                   ),
                                   Text('WAR', style: Textstyle.buttonTextstyle),
@@ -229,20 +240,18 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('Romance')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('Romance')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Winking Alpaca Hugging a Heart.png',
-                                    height: 60,
+                                    'assets/images/Pixel Heart and Rose Emblem.png',
+                                    height: 30,
                                     filterQuality: FilterQuality.none,
                                   ),
                                   Text(
-                                    'Romance',
+                                    'ROMANCE',
                                     style: Textstyle.buttonTextstyle,
                                   ),
                                 ],
@@ -261,20 +270,18 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('Sci-fi')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('Sci-fi')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Cyberpunk Alpaca Hologram Hero.png',
-                                    height: 60,
+                                    'assets/images/Neon Pixel Spaceship Icon.png',
+                                    height: 30,
                                     filterQuality: FilterQuality.none,
                                   ),
                                   Text(
-                                    'Sci-fi',
+                                    'SCI-FI',
                                     style: Textstyle.buttonTextstyle,
                                   ),
                                 ],
@@ -293,20 +300,18 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('Drama')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('Drama')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Tearful Vicuña Drama Mascot.png',
-                                    height: 60,
+                                    'assets/images/Pixel Art Comedy and Tragedy Masks.png',
+                                    height: 30,
                                     filterQuality: FilterQuality.none,
                                   ),
                                   Text(
-                                    'Drama',
+                                    'DRAMA',
                                     style: Textstyle.buttonTextstyle,
                                   ),
                                 ],
@@ -325,20 +330,18 @@ class _OnbordingState extends State<Onbording> {
                               },
 
                               color: movieGenres.contains('Animation')
-                                  ? const Color.fromARGB(216, 255, 17, 0)
-                                  : Colors.white,
-                              textColor: movieGenres.contains('Animation')
-                                  ? Colors.white
-                                  : const Color.fromARGB(216, 255, 17, 0),
+                                  ? Color.fromARGB(255, 245, 24, 24)
+                                  : const Color.fromARGB(255, 218, 210, 199),
+
                               child: Column(
                                 children: [
                                   Image.asset(
-                                    'assets/images/Pixel-Art Alpaca Cinema Emotes.gif',
-                                    height: 60,
+                                    'assets/images/Pixel Art Animation Flipbook Icon.png',
+                                    height: 30,
                                     filterQuality: FilterQuality.none,
                                   ),
                                   Text(
-                                    'Animation',
+                                    'ANIMATION',
                                     style: Textstyle.buttonTextstyle,
                                   ),
                                 ],
@@ -433,12 +436,7 @@ class _OnbordingState extends State<Onbording> {
                             PixelSlider(
                               value: rating,
 
-                              activeColor: const Color.fromARGB(
-                                216,
-                                255,
-                                17,
-                                0,
-                              ),
+                              activeColor: Color.fromARGB(255, 245, 24, 24),
 
                               onChanged: (value) {
                                 setState(() {
@@ -469,7 +467,7 @@ class _OnbordingState extends State<Onbording> {
 
               SizedBox(height: 10),
               PixelButtonUnclickable(
-                color: const Color.fromARGB(216, 255, 17, 0),
+                color: Color.fromARGB(255, 245, 24, 24),
                 isExpanded: true,
                 onPressed:
                     isLoading == false && movieGenres.isEmpty ||
@@ -482,17 +480,21 @@ class _OnbordingState extends State<Onbording> {
                         setState(() {
                           isLoading = true;
                         });
-
                         try {
-                          await getTrendingTv();
+                          await getPopularMovie();
                           if (!mounted) return;
-
-                          await getTrending();
+                          await getPopularTv();
                           if (!mounted) return;
 
                           await recommendationMovie();
                           if (!mounted) return;
                           await recommendationTv();
+                          if (!mounted) return;
+
+                          await getTrendingMovie();
+                          if (!mounted) return;
+
+                          await getTrendingTv();
                           if (!mounted) return;
 
                           if (movieGenres.isNotEmpty &&
