@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:watchie/const.dart';
 import 'package:watchie/pages/details.dart';
@@ -71,11 +73,13 @@ class MediaCard extends StatelessWidget {
                       ),
                     ],
                   ),
+                  SizedBox(height: 8),
 
                   Text(
                     media.year.toString(),
                     style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
                   ),
+                  SizedBox(height: 8),
                   Wrap(
                     children: [
                       Text(

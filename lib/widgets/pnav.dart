@@ -17,6 +17,7 @@ class _PnavState extends State<Pnav> {
       valueListenable: navigationNotifier,
       builder: (BuildContext context, dynamic navigator, Widget? child) {
         return PixelNavBar(
+          pixelSize: 2,
           currentIndex: navigator,
           backgroundColor: const Color.fromARGB(255, 255, 244, 219),
           activeTabColor: Color.fromARGB(255, 245, 24, 24),

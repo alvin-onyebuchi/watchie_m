@@ -25,60 +25,8 @@ class _HomePageState extends State<HomePage> {
   List<Media> tvSearchResults = [];
   Timer? searchDebounce;
   int searchRequedtId = 0;
-  bool isTrendingMovie = true;
-  bool isRecommendedMovie = true;
-  bool isPopularMovie = true;
-  bool isSearchMovie = true;
-  bool isSearching = false;
+  bool isMovie = true;
   String? searchError;
-
-  void onSearchChanged(String value) {
-    searchDebounce?.cancel();
-    setState(() {
-      searchQuery = value;
-      movieSearchResults = [];
-      tvSearchResults = [];
-      searchError = null;
-      isSearching = value.trim().isNotEmpty;
-    });
-
-    if (value.trim().isEmpty) {
-      return;
-    }
-    searchDebounce = Timer(Duration(milliseconds: 400), () {
-      runSearch(value);
-    });
-  }
-
-  Future<void> runSearch(String value) async {
-    final requestId = ++searchRequedtId;
-
-    try {
-      final movieResults = await searchMovie(value);
-      final tvResults = await searchTv(value);
-
-      if (!mounted || requestId != searchRequedtId) return;
-
-      setState(() {
-        movieSearchResults = movieResults;
-        tvSearchResults = tvResults;
-        isSearching = false;
-      });
-    } catch (_) {
-      if (!mounted || requestId != searchRequedtId) return;
-
-      setState(() {
-        searchError = 'Could not load search result';
-        isSearching = false;
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    searchDebounce?.cancel();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +73,39 @@ class _HomePageState extends State<HomePage> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(),
+                  Wrap(
+                    children: [
+                      PixelButtonM(
+                        onPressed: () {
+                          setState(() {
+                            isMovie = true;
+                          });
+                        },
+                        color: isMovie == true
+                            ? Color.fromARGB(255, 245, 24, 24)
+                            : const Color.fromARGB(255, 255, 244, 219),
+
+                        pixelSize: 1,
+                        child: Text('Movie'),
+                      ),
+
+                      SizedBox(width: 10),
+                      PixelButtonM(
+                        onPressed: () {
+                          setState(() {
+                            isMovie = false;
+                          });
+                        },
+                        color: isMovie == false
+                            ? Color.fromARGB(255, 245, 24, 24)
+                            : const Color.fromARGB(255, 255, 244, 219),
+
+                        pixelSize: 1,
+                        child: Text('Series'),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20),
                   Text(
                     'FOR YOU',
                     style: TextStyle(
@@ -134,38 +114,7 @@ class _HomePageState extends State<HomePage> {
                       decoration: TextDecoration.underline,
                     ),
                   ),
-                  Wrap(
-                    children: [
-                      PixelButtonM(
-                        onPressed: () {
-                          setState(() {
-                            isRecommendedMovie = true;
-                          });
-                        },
-                        color: isRecommendedMovie == true
-                            ? Color.fromARGB(255, 245, 24, 24)
-                            : const Color.fromARGB(255, 104, 100, 100),
 
-                        pixelSize: 2,
-                        child: Text('Movie'),
-                      ),
-
-                      SizedBox(width: 10),
-                      PixelButtonM(
-                        onPressed: () {
-                          setState(() {
-                            isRecommendedMovie = false;
-                          });
-                        },
-                        color: isRecommendedMovie == false
-                            ? Color.fromARGB(255, 245, 24, 24)
-                            : const Color.fromARGB(255, 104, 100, 100),
-
-                        pixelSize: 2,
-                        child: Text('Series'),
-                      ),
-                    ],
-                  ),
                   recommendedTv.isEmpty || recommendedMovie.isEmpty
                       ? Row(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -185,11 +134,11 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ],
                         )
-                      : isRecommendedMovie == true
+                      : isMovie == true
                       ? RecommendedMovieCarouesl()
                       : RecommendedTvCorousel(),
 
-                  SizedBox(height: 10),
+                  SizedBox(height: 26),
                   Text(
                     'TRENDING',
                     style: TextStyle(
@@ -198,44 +147,13 @@ class _HomePageState extends State<HomePage> {
                       decoration: TextDecoration.underline,
                     ),
                   ),
-                  Wrap(
-                    children: [
-                      PixelButtonM(
-                        onPressed: () {
-                          setState(() {
-                            isTrendingMovie = true;
-                          });
-                        },
-                        color: isTrendingMovie == true
-                            ? Color.fromARGB(255, 245, 24, 24)
-                            : const Color.fromARGB(255, 104, 100, 100),
 
-                        pixelSize: 2,
-                        child: Text('Movie'),
-                      ),
-
-                      SizedBox(width: 10),
-                      PixelButtonM(
-                        onPressed: () {
-                          setState(() {
-                            isTrendingMovie = false;
-                          });
-                        },
-                        color: isTrendingMovie == false
-                            ? Color.fromARGB(255, 245, 24, 24)
-                            : const Color.fromARGB(255, 104, 100, 100),
-
-                        pixelSize: 2,
-                        child: Text('Series'),
-                      ),
-                    ],
-                  ),
                   trendingTv.isEmpty
                       ? Text('dddddddd')
-                      : isTrendingMovie
+                      : isMovie
                       ? MovieCarousel()
                       : TvCarousel(),
-                  SizedBox(height: 10),
+                  SizedBox(height: 26),
                   Text(
                     'POPULAR',
                     style: TextStyle(
@@ -244,41 +162,9 @@ class _HomePageState extends State<HomePage> {
                       decoration: TextDecoration.underline,
                     ),
                   ),
-                  Wrap(
-                    children: [
-                      PixelButtonM(
-                        onPressed: () {
-                          setState(() {
-                            isPopularMovie = true;
-                          });
-                        },
-                        color: isPopularMovie == true
-                            ? Color.fromARGB(255, 245, 24, 24)
-                            : const Color.fromARGB(255, 104, 100, 100),
-
-                        pixelSize: 2,
-                        child: Text('Movie'),
-                      ),
-
-                      SizedBox(width: 10),
-                      PixelButtonM(
-                        onPressed: () {
-                          setState(() {
-                            isPopularMovie = false;
-                          });
-                        },
-                        color: isPopularMovie == false
-                            ? Color.fromARGB(255, 245, 24, 24)
-                            : const Color.fromARGB(255, 104, 100, 100),
-
-                        pixelSize: 2,
-                        child: Text('Series'),
-                      ),
-                    ],
-                  ),
                   popularTv.isEmpty
                       ? Text('dddddddd')
-                      : isPopularMovie
+                      : isMovie
                       ? PopularMovieCarousel()
                       : PopularTvCarousel(),
                   SizedBox(height: 100),

@@ -26,9 +26,10 @@ class _OnbordingState extends State<Onbording> {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 255, 244, 219),
       appBar: AppBar(
+        centerTitle: true,
         backgroundColor: const Color.fromARGB(255, 255, 244, 219),
-        title: Row(
-          mainAxisAlignment: .center,
+        title: Wrap(
+          crossAxisAlignment: .center,
           children: [
             Text(
               'ADD',
@@ -42,7 +43,7 @@ class _OnbordingState extends State<Onbording> {
               color: Color.fromARGB(255, 245, 24, 24),
               padding: EdgeInsets.all(0),
               pixelSize: 2,
-              width: 140,
+              width: 150,
               child: Text(
                 'TASTES',
                 style: TextStyle(

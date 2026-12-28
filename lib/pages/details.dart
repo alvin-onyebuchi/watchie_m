@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pixelarticons/pixel.dart';
 import 'package:watchie/const.dart';
 import 'package:watchie/data/notifiers.dart';
+import 'package:watchie/widgets/pixels/Pixel_circular_progress_indicator.dart';
 import 'package:watchie/widgets/pixels/pixel_botton.dart';
 import 'package:watchie/widgets/pixels/pixel_button_expandable.dart';
 import 'package:watchie/widgets/pixels/pixel_container.dart';
@@ -138,9 +139,9 @@ class _DetailsState extends State<Details> {
                           return child;
                         }
                         return Center(
-                          child: CircularProgressIndicator(
+                          child: PixelCircularProgressIndicator(
                             color: Colors.red,
-                            strokeWidth: 2,
+                            blockCount: 12,
                           ),
                         );
                       },
@@ -188,6 +189,7 @@ class _DetailsState extends State<Details> {
             Padding(
               padding: const EdgeInsets.all(5.0),
               child: PixelContainer(
+                pixelSize: 2,
                 color: Color.fromARGB(255, 248, 211, 186),
                 padding: EdgeInsets.all(0),
                 child: Column(
