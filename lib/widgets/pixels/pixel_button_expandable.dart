@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class PixelButtonExpandable extends StatefulWidget {
-  final String label;
+  final Widget child;
 
   /// Pass null to make the button unclickable (disabled)
   final VoidCallback? onPressed;
@@ -16,7 +16,7 @@ class PixelButtonExpandable extends StatefulWidget {
 
   const PixelButtonExpandable({
     super.key,
-    required this.label,
+    required this.child,
     required this.onPressed,
     required this.color,
     this.disabledColor = const Color(0xFF757575),
@@ -79,24 +79,7 @@ class _PixelCurvedButtonState extends State<PixelButtonExpandable> {
               padding: EdgeInsets.symmetric(horizontal: p * 6, vertical: p * 4),
               child: Center(
                 widthFactor: targetWidth == null ? 1.0 : null,
-                child: Text(
-                  widget.label.toUpperCase(),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: activeTextColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    letterSpacing: 1.5,
-                    shadows: _isEnabled
-                        ? [
-                            Shadow(
-                              color: Colors.black54,
-                              offset: Offset(p / 2, p / 2),
-                            ),
-                          ]
-                        : null,
-                  ),
-                ),
+                child: widget.child,
               ),
             ),
           ),

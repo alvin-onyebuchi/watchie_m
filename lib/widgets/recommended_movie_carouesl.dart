@@ -20,7 +20,7 @@ class _RecommendedMovieCaroueslState extends State<RecommendedMovieCarouesl> {
       child: CarouselView(
         enableSplash: true,
         shape: ContinuousRectangleBorder(
-          borderRadius: BorderRadiusGeometry.circular(20),
+          borderRadius: BorderRadiusGeometry.circular(0),
         ),
         itemExtent: 100,
         itemSnapping: true,
@@ -36,25 +36,21 @@ class _RecommendedMovieCaroueslState extends State<RecommendedMovieCarouesl> {
         },
 
         children: List.generate(recommendedMovie.length, (index) {
-          return Card(
-            color: Colors.grey,
-            shape: Border.all(style: BorderStyle.none),
-            margin: EdgeInsets.all(0),
-            child: ClipRRect(
-              child: Image.network(
-                recommendedMovie[index].poster,
-                fit: BoxFit.cover,
-                loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress == null) {
-                    return child;
-                  }
-                  return Center(
-                    child: PixelCircularProgressIndicator(color: Colors.red),
-                  );
-                },
-                errorBuilder: (context, error, stackTrace) =>
-                    Center(child: Icon(Icons.broken_image)),
-              ),
+          return ClipRRect(
+            borderRadius: BorderRadiusGeometry.circular(10),
+            child: Image.network(
+              recommendedMovie[index].poster,
+              fit: BoxFit.cover,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) {
+                  return child;
+                }
+                return Center(
+                  child: PixelCircularProgressIndicator(color: Colors.red),
+                );
+              },
+              errorBuilder: (context, error, stackTrace) =>
+                  Center(child: Icon(Icons.broken_image)),
             ),
           );
         }),

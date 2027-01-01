@@ -34,6 +34,7 @@ class _OnbordingState extends State<Onbording> {
             Text(
               'ADD',
               style: TextStyle(
+                fontSize: 17.5,
                 fontWeight: FontWeight(1000),
                 color: Color.fromARGB(255, 245, 24, 24),
               ),
@@ -43,12 +44,14 @@ class _OnbordingState extends State<Onbording> {
               color: Color.fromARGB(255, 245, 24, 24),
               padding: EdgeInsets.all(0),
               pixelSize: 2,
-              width: 150,
-              child: Text(
-                'TASTES',
-                style: TextStyle(
-                  fontWeight: FontWeight(1000),
-                  color: const Color.fromARGB(255, 255, 244, 219),
+              width: 100,
+              child: FittedBox(
+                child: Text(
+                  'TASTES',
+                  style: TextStyle(
+                    fontWeight: FontWeight(1000),
+                    color: const Color.fromARGB(255, 255, 244, 219),
+                  ),
                 ),
               ),
             ),
@@ -65,308 +68,311 @@ class _OnbordingState extends State<Onbording> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PixelContainer(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'What Genres do you like?',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'What Genres do you like?',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      SizedBox(height: 5),
+                      Wrap(
+                        runSpacing: 5,
+                        spacing: 5,
+                        children: [
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('Action');
+                                addGenreTv('Action & Adventure');
+
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
+
+                            color: movieGenres.contains('Action')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
+
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Pixel Art Fist Impact Badge.png',
+                                  height: 30,
+                                  filterQuality: FilterQuality.none,
+                                ),
+                                Text(
+                                  'ACTION',
+                                  style: Textstyle.buttonTextstyle,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 10),
-                        Wrap(
-                          runSpacing: 5,
-                          spacing: 5,
-                          children: [
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('Action');
-                                  addGenreTv('Action & Adventure');
 
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('Horror');
 
-                              color: movieGenres.contains('Action')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
 
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Pixel Art Fist Impact Badge.png',
-                                    height: 30,
-                                    filterQuality: FilterQuality.none,
-                                  ),
-                                  Text(
-                                    'ACTION',
-                                    style: Textstyle.buttonTextstyle,
-                                  ),
-                                ],
-                              ),
+                            color: movieGenres.contains('Horror')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
+
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Pixel Art Ghost with Glowing Red Eyes.png',
+                                  filterQuality: FilterQuality.none,
+                                  height: 30,
+                                ),
+                                Text(
+                                  'HORROR',
+                                  style: Textstyle.buttonTextstyle,
+                                ),
+                              ],
                             ),
+                          ),
 
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('Horror');
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('Thriller');
 
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
 
-                              color: movieGenres.contains('Horror')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
+                            color: movieGenres.contains('Thriller')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
 
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Pixel Art Ghost with Glowing Red Eyes.png',
-                                    filterQuality: FilterQuality.none,
-                                    height: 30,
-                                  ),
-                                  Text(
-                                    'HORROR',
-                                    style: Textstyle.buttonTextstyle,
-                                  ),
-                                ],
-                              ),
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Menacing Red Pixel Eye.png',
+                                  height: 30,
+                                  filterQuality: .none,
+                                ),
+
+                                Text(
+                                  'THRILLER',
+                                  style: Textstyle.buttonTextstyle,
+                                ),
+                              ],
                             ),
+                          ),
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('Comedy');
+                                addGenreTv('Comedy');
 
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('Thriller');
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
 
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
+                            color: movieGenres.contains('Comedy')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
 
-                              color: movieGenres.contains('Thriller')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
-
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Menacing Red Pixel Eye.png',
-                                    height: 30,
-                                    filterQuality: .none,
-                                  ),
-
-                                  Text(
-                                    'THRILLER',
-                                    style: Textstyle.buttonTextstyle,
-                                  ),
-                                ],
-                              ),
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Pixel Art Laughing Theatre Mask.png',
+                                  height: 30,
+                                  filterQuality: FilterQuality.none,
+                                ),
+                                Text(
+                                  'COMEDY',
+                                  style: Textstyle.buttonTextstyle,
+                                ),
+                              ],
                             ),
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('Comedy');
-                                  addGenreTv('Comedy');
+                          ),
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('War');
+                                addGenreTv('War & Politics');
 
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
 
-                              color: movieGenres.contains('Comedy')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
+                            color: movieGenres.contains('War')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
 
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Pixel Art Laughing Theatre Mask.png',
-                                    height: 30,
-                                    filterQuality: FilterQuality.none,
-                                  ),
-                                  Text(
-                                    'COMEDY',
-                                    style: Textstyle.buttonTextstyle,
-                                  ),
-                                ],
-                              ),
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Pixel Art Combat Gear Emblem.png',
+                                  height: 30,
+                                  filterQuality: FilterQuality.none,
+                                ),
+                                Text('WAR', style: Textstyle.buttonTextstyle),
+                              ],
                             ),
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('War');
-                                  addGenreTv('War & Politics');
+                          ),
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('Romance');
 
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
 
-                              color: movieGenres.contains('War')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
+                            color: movieGenres.contains('Romance')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
 
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Pixel Art Combat Gear Emblem.png',
-                                    height: 30,
-                                    filterQuality: FilterQuality.none,
-                                  ),
-                                  Text('WAR', style: Textstyle.buttonTextstyle),
-                                ],
-                              ),
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Pixel Heart and Rose Emblem.png',
+                                  height: 30,
+                                  filterQuality: FilterQuality.none,
+                                ),
+                                Text(
+                                  'ROMANCE',
+                                  style: Textstyle.buttonTextstyle,
+                                ),
+                              ],
                             ),
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('Romance');
+                          ),
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('Sci-fi');
+                                addGenreTv('Sci-Fi & Fantasy');
 
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
 
-                              color: movieGenres.contains('Romance')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
+                            color: movieGenres.contains('Sci-fi')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
 
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Pixel Heart and Rose Emblem.png',
-                                    height: 30,
-                                    filterQuality: FilterQuality.none,
-                                  ),
-                                  Text(
-                                    'ROMANCE',
-                                    style: Textstyle.buttonTextstyle,
-                                  ),
-                                ],
-                              ),
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Neon Pixel Spaceship Icon.png',
+                                  height: 30,
+                                  filterQuality: FilterQuality.none,
+                                ),
+                                Text(
+                                  'SCI-FI',
+                                  style: Textstyle.buttonTextstyle,
+                                ),
+                              ],
                             ),
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('Sci-fi');
-                                  addGenreTv('Sci-Fi & Fantasy');
+                          ),
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('Drama');
+                                addGenreTv('Drama');
 
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
 
-                              color: movieGenres.contains('Sci-fi')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
+                            color: movieGenres.contains('Drama')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
 
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Neon Pixel Spaceship Icon.png',
-                                    height: 30,
-                                    filterQuality: FilterQuality.none,
-                                  ),
-                                  Text(
-                                    'SCI-FI',
-                                    style: Textstyle.buttonTextstyle,
-                                  ),
-                                ],
-                              ),
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Pixel Art Comedy and Tragedy Masks.png',
+                                  height: 30,
+                                  filterQuality: FilterQuality.none,
+                                ),
+                                Text('DRAMA', style: Textstyle.buttonTextstyle),
+                              ],
                             ),
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('Drama');
-                                  addGenreTv('Drama');
+                          ),
+                          PixelButtonM(
+                            pixelSize: 2,
+                            onPressed: () {
+                              setState(() {
+                                addGenreMovie('Animation');
+                                addGenreTv('Animation');
 
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
+                                print("movie $movieGenres");
+                                print("tv $tvGenres");
+                              });
+                            },
 
-                              color: movieGenres.contains('Drama')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
+                            color: movieGenres.contains('Animation')
+                                ? Color.fromARGB(255, 245, 24, 24)
+                                : const Color.fromARGB(255, 218, 210, 199),
 
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Pixel Art Comedy and Tragedy Masks.png',
-                                    height: 30,
-                                    filterQuality: FilterQuality.none,
-                                  ),
-                                  Text(
-                                    'DRAMA',
-                                    style: Textstyle.buttonTextstyle,
-                                  ),
-                                ],
-                              ),
+                            child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/images/Pixel Art Animation Flipbook Icon.png',
+                                  height: 30,
+                                  filterQuality: FilterQuality.none,
+                                ),
+                                Text(
+                                  'ANIMATION',
+                                  style: Textstyle.buttonTextstyle,
+                                ),
+                              ],
                             ),
-                            PixelButtonM(
-                              pixelSize: 3,
-                              onPressed: () {
-                                setState(() {
-                                  addGenreMovie('Animation');
-                                  addGenreTv('Animation');
-
-                                  print("movie $movieGenres");
-                                  print("tv $tvGenres");
-                                });
-                              },
-
-                              color: movieGenres.contains('Animation')
-                                  ? Color.fromARGB(255, 245, 24, 24)
-                                  : const Color.fromARGB(255, 218, 210, 199),
-
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    'assets/images/Pixel Art Animation Flipbook Icon.png',
-                                    height: 30,
-                                    filterQuality: FilterQuality.none,
-                                  ),
-                                  Text(
-                                    'ANIMATION',
-                                    style: Textstyle.buttonTextstyle,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 5),
 
-                  PixelContainer(
-                    child: Column(
-                      children: [
-                        Text(
-                          'What release year do you prefer?',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                          ),
+                  SizedBox(height: 24),
+
+                  Column(
+                    children: [
+                      Text(
+                        'What release year do you prefer?',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
                         ),
+                      ),
+                      SizedBox(height: 5),
 
-                        DropdownButton(
+                      PixelContainer(
+                        padding: EdgeInsets.all(0),
+                        height: 32,
+                        pixelSize: 2,
+
+                        child: DropdownButton(
+                          isDense: true,
+
                           hint: Text('Choose year'),
                           value: yearRange,
 
@@ -416,25 +422,29 @@ class _OnbordingState extends State<Onbording> {
                             });
                           },
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: 5),
 
-                  PixelContainer(
-                    child: Column(
-                      children: [
-                        Text(
-                          'What rating do you prefer?',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                          ),
+                  SizedBox(height: 24),
+
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'What rating do you prefer?',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
                         ),
-                        SizedBox(height: 10),
-                        Column(
-                          children: [
-                            PixelSlider(
+                      ),
+                      SizedBox(height: 5),
+                      Column(
+                        children: [
+                          PixelContainer(
+                            padding: EdgeInsets.all(0),
+                            pixelSize: 2,
+                            child: PixelSlider(
                               value: rating,
 
                               activeColor: Color.fromARGB(255, 245, 24, 24),
@@ -446,89 +456,86 @@ class _OnbordingState extends State<Onbording> {
                                 debugPrint('$rating');
                               },
                             ),
-                            SizedBox(height: 3),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(Pixel.star, size: 20, color: Colors.amber),
-                                Text(
-                                  (rating * 10).toStringAsFixed(1),
-                                  style: Textstyle.buttonTextstyle,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                          ),
+                          SizedBox(height: 3),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Pixel.star, size: 20, color: Colors.amber),
+                              Text(
+                                (rating * 10).toStringAsFixed(1),
+                                style: Textstyle.buttonTextstyle,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ],
               ),
 
               SizedBox(height: 10),
-              PixelButtonUnclickable(
-                color: Color.fromARGB(255, 245, 24, 24),
-                isExpanded: true,
-                onPressed:
-                    isLoading == false && movieGenres.isEmpty ||
-                        rating == 0 ||
-                        yearRange == null
-                    ? null
-                    : () async {
-                        if (!mounted) return;
+              isLoading
+                  ? SizedBox(
+                      child: PixelCircularProgressIndicator(color: Colors.red),
+                    )
+                  : PixelButtonUnclickable(
+                      color: Color.fromARGB(255, 245, 24, 24),
+                      isExpanded: true,
 
-                        setState(() {
-                          isLoading = true;
-                        });
-                        try {
-                          await getPopularMovie();
-                          if (!mounted) return;
-                          await getPopularTv();
-                          if (!mounted) return;
+                      onPressed:
+                          movieGenres.isEmpty ||
+                              rating == 0 ||
+                              yearRange == null
+                          ? null
+                          : () async {
+                              if (!mounted) return;
 
-                          await recommendationMovie();
-                          if (!mounted) return;
-                          await recommendationTv();
-                          if (!mounted) return;
+                              setState(() {
+                                isLoading = true;
+                              });
+                              try {
+                                await getPopularMovie();
+                                if (!mounted) return;
+                                await getPopularTv();
+                                if (!mounted) return;
 
-                          await getTrendingMovie();
-                          if (!mounted) return;
+                                await recommendationMovie();
+                                if (!mounted) return;
+                                await recommendationTv();
+                                if (!mounted) return;
 
-                          await getTrendingTv();
-                          if (!mounted) return;
+                                await getTrendingMovie();
+                                if (!mounted) return;
 
-                          if (movieGenres.isNotEmpty &&
-                              rating != 0 &&
-                              yearRange != null) {
-                            if (!mounted) return;
+                                await getTrendingTv();
+                                if (!mounted) return;
 
-                            Navigator.pushReplacement(
-                              // ignore: use_build_context_synchronously
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => WidgetTree(),
-                              ),
-                            );
-                          }
-                        } finally {
-                          if (mounted) {
-                            setState(() {
-                              isLoading = false;
-                            });
-                          }
-                        }
-                      },
-                child: isLoading
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: PixelCircularProgressIndicator(
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Text('Continue'),
-              ),
+                                if (movieGenres.isNotEmpty &&
+                                    rating != 0 &&
+                                    yearRange != null) {
+                                  if (!mounted) return;
+
+                                  Navigator.pushReplacement(
+                                    // ignore: use_build_context_synchronously
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => WidgetTree(),
+                                    ),
+                                  );
+                                }
+                              } finally {
+                                if (mounted) {
+                                  setState(() {
+                                    isLoading = false;
+                                  });
+                                }
+                              }
+                            },
+                      child: const Text('Continue'),
+                    ),
             ],
           ),
         ),

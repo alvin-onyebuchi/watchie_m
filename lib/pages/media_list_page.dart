@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pixelarticons/pixel.dart';
 import 'package:watchie/const.dart';
 import 'package:watchie/data/notifiers.dart';
+import 'package:watchie/widgets/grid_view_widget.dart';
 import 'package:watchie/widgets/list_card.dart';
 import 'package:watchie/widgets/pixels/pixel_botton.dart';
 import 'package:watchie/widgets/pixels/pixel_container.dart';
@@ -16,6 +17,7 @@ class MediaListPage extends StatefulWidget {
 }
 
 class _MediaListPageState extends State<MediaListPage> {
+  bool isGridView = true;
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
@@ -25,12 +27,12 @@ class _MediaListPageState extends State<MediaListPage> {
           backgroundColor: const Color.fromARGB(255, 255, 244, 219),
           appBar: AppBar(
             backgroundColor: const Color.fromARGB(255, 255, 244, 219),
-            toolbarHeight: 50,
+            toolbarHeight: 40,
             centerTitle: true,
             title: PixelContainer(
               color: Color.fromARGB(255, 245, 24, 24),
               padding: EdgeInsets.all(0),
-              pixelSize: 2,
+              pixelSize: 1,
               width: 300,
 
               child: Center(
@@ -44,26 +46,23 @@ class _MediaListPageState extends State<MediaListPage> {
               ),
             ),
             leading: PixelButtonM(
-              onPressed: () {
-                Navigator.pop(context);
-              },
+              onPressed: () => Navigator.pop(context),
               color: Color.fromARGB(255, 245, 24, 24),
-              pixelSize: 1,
-              child: Center(
-                child: Icon(
-                  Icons.arrow_back,
-                  size: 40,
-                  color: const Color.fromARGB(255, 255, 244, 219),
-                ),
+              pixelSize: 2,
+              child: Icon(
+                Pixel.arrowleft,
+                color: const Color.fromARGB(255, 255, 244, 219),
               ),
             ),
           ),
-          body: ListView.builder(
-            itemCount: widget.list.length,
-            itemBuilder: (BuildContext context, int index) {
-              return ListCard(media: widget.list[index]);
-            },
-          ),
+          body: isGridView
+              ? GridViewWidget(list: widget.list)
+              : ListView.builder(
+                  itemCount: widget.list.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return ListCard(media: widget.list[index]);
+                  },
+                ),
         );
       },
     );

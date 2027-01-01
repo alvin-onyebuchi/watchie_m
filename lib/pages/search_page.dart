@@ -101,7 +101,7 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
             SizedBox(height: 5),
-            PixelSearchBar(onChanged: onSearchChanged),
+            PixelSearchBar(onChanged: onSearchChanged, pixelSize: 2),
           ],
         ),
       ),
@@ -135,6 +135,7 @@ class _SearchPageState extends State<SearchPage> {
                               padding: const EdgeInsets.only(
                                 left: 4.0,
                                 right: 4,
+                                bottom: 10,
                               ),
                               child: Row(
                                 children: [
@@ -150,9 +151,9 @@ class _SearchPageState extends State<SearchPage> {
                                         ? Color.fromARGB(255, 245, 24, 24)
                                         : const Color.fromARGB(
                                             255,
-                                            104,
-                                            100,
-                                            100,
+                                            255,
+                                            244,
+                                            219,
                                           ),
                                     child: Text(
                                       "Movie",
@@ -172,9 +173,9 @@ class _SearchPageState extends State<SearchPage> {
                                         ? Color.fromARGB(255, 245, 24, 24)
                                         : const Color.fromARGB(
                                             255,
-                                            104,
-                                            100,
-                                            100,
+                                            255,
+                                            244,
+                                            219,
                                           ),
 
                                     child: Text(

@@ -25,8 +25,8 @@ class MediaCard extends StatelessWidget {
       },
       child: PixelContainer(
         color: const Color.fromARGB(255, 218, 210, 199),
-        padding: EdgeInsets.all(0),
-        pixelSize: 2,
+        padding: EdgeInsets.all(3),
+        pixelSize: 1,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -67,16 +67,16 @@ class MediaCard extends StatelessWidget {
                       Text(
                         media.title.toUpperCase(),
                         style: TextStyle(
+                          fontSize: 13,
                           fontWeight: FontWeight(1000),
                           color: Colors.black,
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 8),
 
                   Text(
-                    media.year.toString(),
+                    '(${media.year})',
                     style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
@@ -86,7 +86,11 @@ class MediaCard extends StatelessWidget {
                         media.description,
 
                         maxLines: 3,
-                        style: TextStyle(fontSize: 10),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontFamily: 'Roboto',
+                          fontWeight: FontWeight(500),
+                        ),
                       ),
                     ],
                   ),
@@ -100,20 +104,22 @@ class MediaCard extends StatelessWidget {
                   color: Color.fromARGB(71, 245, 24, 24),
                   padding: EdgeInsets.all(0),
                   pixelSize: 1,
-                  width: 60,
-                  child: Row(
-                    children: [
-                      Icon(Icons.star_rounded, color: Colors.amber, size: 20),
+                  width: 55,
+                  child: FittedBox(
+                    child: Row(
+                      children: [
+                        Icon(Icons.star_rounded, color: Colors.amber, size: 20),
 
-                      Text(
-                        media.rating.toStringAsFixed(1),
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          color: const Color.fromARGB(255, 255, 244, 219),
+                        Text(
+                          media.rating.toStringAsFixed(1),
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            color: const Color.fromARGB(255, 255, 244, 219),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ],

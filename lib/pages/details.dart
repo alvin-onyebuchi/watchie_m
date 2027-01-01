@@ -41,7 +41,7 @@ class _DetailsState extends State<Details> {
       if (media.mediaType == "movie" && alreadyExist(watchlistMovie, media)) {
         watchlistMovie.remove(media);
       }
-      print(
+      debugPrint(
         "watched movies: ${watchedMovies.length}  watched tvs: ${watchedTvs.length} ",
       );
     });
@@ -122,76 +122,78 @@ class _DetailsState extends State<Details> {
         ],
       ),
       body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(5.0),
-                  child: ClipRRect(
-                    borderRadius: BorderRadiusGeometry.circular(10),
-                    child: Image.network(
-                      filterQuality: FilterQuality.none,
-                      widget.media.poster,
-                      loadingBuilder: (context, child, loadingProgress) {
-                        if (loadingProgress == null) {
-                          return child;
-                        }
-                        return Center(
-                          child: PixelCircularProgressIndicator(
-                            color: Colors.red,
-                            blockCount: 12,
-                          ),
-                        );
-                      },
-                      errorBuilder: (context, error, stackTrace) => Center(
-                        child: Image.asset('assets/images/no_image.jpg'),
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 15),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(5.0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadiusGeometry.circular(10),
+                      child: Image.network(
+                        widget.media.poster,
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) {
+                            return child;
+                          }
+                          return Center(
+                            child: PixelCircularProgressIndicator(
+                              color: Colors.red,
+                            ),
+                          );
+                        },
+                        errorBuilder: (context, error, stackTrace) => Center(
+                          child: Image.asset('assets/images/no_image.jpg'),
+                        ),
                       ),
                     ),
                   ),
-                ),
 
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      PixelContainer(
-                        color: Color.fromARGB(178, 245, 24, 24),
-                        padding: EdgeInsets.all(0),
-                        pixelSize: 1,
-                        width: 60,
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.star_rounded,
-                              color: Colors.amber,
-                              size: 20,
-                            ),
-
-                            Text(
-                              widget.media.rating.toStringAsFixed(1),
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                                color: const Color.fromARGB(255, 255, 244, 219),
+                  Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        PixelContainer(
+                          color: Color.fromARGB(178, 245, 24, 24),
+                          padding: EdgeInsets.all(2),
+                          pixelSize: 1,
+                          width: 60,
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.star_rounded,
+                                color: Colors.amber,
+                                size: 20,
                               ),
-                            ),
-                          ],
+
+                              Text(
+                                widget.media.rating.toStringAsFixed(1),
+
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                  color: const Color.fromARGB(
+                                    255,
+                                    255,
+                                    244,
+                                    219,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.all(5.0),
-              child: PixelContainer(
-                pixelSize: 2,
-                color: Color.fromARGB(255, 248, 211, 186),
-                padding: EdgeInsets.all(0),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.all(5.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -204,9 +206,10 @@ class _DetailsState extends State<Details> {
                       ),
                     ),
                     Text(
-                      widget.media.year.toString(),
+                      '(${widget.media.year})',
                       style: TextStyle(
-                        fontWeight: FontWeight(1000),
+                        fontWeight: FontWeight(100),
+                        fontSize: 10,
                         color: Colors.black,
                       ),
                     ),
@@ -221,7 +224,7 @@ class _DetailsState extends State<Details> {
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight(500),
-                                color: Color.fromARGB(255, 94, 8, 8),
+                                color: Color.fromARGB(255, 168, 3, 3),
                               ),
                             ),
                           ),
@@ -232,61 +235,64 @@ class _DetailsState extends State<Details> {
                     Text(
                       widget.media.description,
                       style: TextStyle(
-                        fontWeight: FontWeight(400),
+                        fontFamily: 'roboto',
+                        fontWeight: FontWeight(500),
                         color: Colors.black,
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
 
-            watchedMovies.contains(widget.media) ||
-                    watchedTvs.contains(widget.media)
-                ? Text('')
-                : PixelButtonM(
-                    pixelSize: 3,
-                    onPressed: () {
-                      setState(() {
-                        if (alreadyExist(watchlistMovie, widget.media) ||
-                            alreadyExist(watchlistTv, widget.media)) {
-                          watchlistMovie.remove(widget.media);
-                          showPixelSnackBar(
-                            context,
-                            message: 'removed from your watchlist',
-                            icon: Icon(Pixel.cancel),
-                          );
-                        } else if (!alreadyExist(
-                              watchlistMovie,
-                              widget.media,
-                            ) &&
-                            widget.media.mediaType == "movie") {
-                          watchlistMovie.add(widget.media);
-                          showPixelSnackBar(
-                            context,
-                            message: 'added to watchlist',
-                            icon: Icon(Pixel.bookmark),
-                          );
-                        }
-                        if (!alreadyExist(watchlistTv, widget.media) &&
-                            widget.media.mediaType == "tv") {
-                          watchlistTv.add(widget.media);
-                          showPixelSnackBar(
-                            context,
-                            message: 'added to watchlist',
-                            icon: Icon(Pixel.bookmark),
-                          );
-                        }
-                      });
-                    },
-                    color: Color.fromARGB(255, 245, 24, 24),
-                    child:
-                        alreadyExist(watchlistMovie, widget.media) ||
-                            alreadyExist(watchlistTv, widget.media)
-                        ? Text('delete from list')
-                        : Text('Add to watchlist'),
-                  ),
-          ],
+              watchedMovies.contains(widget.media) ||
+                      watchedTvs.contains(widget.media)
+                  ? Text('')
+                  : Center(
+                      child: PixelButtonM(
+                        pixelSize: 2,
+                        onPressed: () {
+                          setState(() {
+                            if (alreadyExist(watchlistMovie, widget.media) ||
+                                alreadyExist(watchlistTv, widget.media)) {
+                              watchlistMovie.remove(widget.media);
+                              showPixelSnackBar(
+                                context,
+                                message: 'removed from your watchlist',
+                                icon: Icon(Pixel.cancel),
+                              );
+                            } else if (!alreadyExist(
+                                  watchlistMovie,
+                                  widget.media,
+                                ) &&
+                                widget.media.mediaType == "movie") {
+                              watchlistMovie.add(widget.media);
+                              showPixelSnackBar(
+                                context,
+                                message: 'added to watchlist',
+                                icon: Icon(Pixel.bookmark),
+                              );
+                            }
+                            if (!alreadyExist(watchlistTv, widget.media) &&
+                                widget.media.mediaType == "tv") {
+                              watchlistTv.add(widget.media);
+                              showPixelSnackBar(
+                                context,
+                                message: 'added to watchlist',
+                                icon: Icon(Pixel.bookmark),
+                              );
+                            }
+                          });
+                        },
+                        color: Color.fromARGB(255, 245, 24, 24),
+                        child:
+                            alreadyExist(watchlistMovie, widget.media) ||
+                                alreadyExist(watchlistTv, widget.media)
+                            ? Text('delete from list')
+                            : Text('Add to watchlist'),
+                      ),
+                    ),
+            ],
+          ),
         ),
       ),
     );

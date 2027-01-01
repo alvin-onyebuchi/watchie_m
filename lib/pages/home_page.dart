@@ -85,7 +85,7 @@ class _HomePageState extends State<HomePage> {
                             ? Color.fromARGB(255, 245, 24, 24)
                             : const Color.fromARGB(255, 255, 244, 219),
 
-                        pixelSize: 1,
+                        pixelSize: 1.5,
                         child: Text('Movie'),
                       ),
 
@@ -100,7 +100,7 @@ class _HomePageState extends State<HomePage> {
                             ? Color.fromARGB(255, 245, 24, 24)
                             : const Color.fromARGB(255, 255, 244, 219),
 
-                        pixelSize: 1,
+                        pixelSize: 1.5,
                         child: Text('Series'),
                       ),
                     ],

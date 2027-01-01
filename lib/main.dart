@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'package:watchie/data/notifiers.dart';
 import 'package:watchie/pages/onbording1.dart';
 
